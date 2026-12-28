@@ -86,7 +86,7 @@ async def upload_map_file(map_file: Path) -> str:
     async with (
         asyncssh.connect(
             host=parts.hostname,
-            port=parts.port,
+            port=parts.port or 22,
             username=parts.username,
             password=parts.password,
             known_hosts=None,
